@@ -1,0 +1,16 @@
+# How this repository releases, read by every releasetools tool.
+#
+# Conventions: https://github.com/releasetools/conventions
+# Tools:       https://github.com/releasetools
+projects:
+  - path: .
+    manifest:
+      - sdk/js/package.json
+      - sdk/js-unscoped/package.json
+      - sdk/python/pyproject.toml
+      - sdk/rust/Cargo.toml
+    changelog: CHANGELOG.md
+release:
+  branch: main
+  merge: squash
+  checks: test.yml
