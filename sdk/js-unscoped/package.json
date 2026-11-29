@@ -1,0 +1,25 @@
+{
+  "name": "toolfile",
+  "version": "0.1.0",
+  "description": "Reads the .toolfile settings for a directory: the unscoped name of @toolfile/toolfile.",
+  "license": "Apache-2.0",
+  "main": "./index.js",
+  "bin": {
+    "toolfile": "./cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js"
+  ],
+  "dependencies": {
+    "@toolfile/toolfile": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toolfile/toolfile.git",
+    "directory": "sdk/js-unscoped"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

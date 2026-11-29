@@ -24,7 +24,8 @@ Each SDK reads the settings for a directory into the language's own dictionary t
 | Python     | `toolfile` on PyPI          | `toolfile.load(dir)`                      |
 | Rust       | `toolfile` on crates.io     | `toolfile::load(dir)`                     |
 
-None of them is published yet.
+`toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works. None of them is published
+yet.
 
 The npm package also installs a `toolfile` command, for scripts and for languages without an SDK:
 
