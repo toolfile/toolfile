@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "main": "./toolfile.js",
   "bin": {
-    "toolfile": "./cli.js"
+    "toolfile": "cli.js"
   },
   "files": [
     "toolfile.js",
