@@ -41,7 +41,8 @@ fn load_in(dir: &Path, home: Option<&Path>) -> Result<Table, Error> {
     let home = home.and_then(|home| fs::canonicalize(home).ok());
     let start = fs::canonicalize(dir).map_err(|error| Error::new(dir, error))?;
     let dirs: Vec<&Path> = start.ancestors().take_while(|each| Some(*each) != home.as_deref()).collect();
-    let files = home.iter().map(|home| home.join(FILE)).chain(dirs.iter().rev().map(|each| each.join(FILE)));
+    let user_file = home.as_ref().map(|home| home.join(FILE));
+    let files = user_file.iter().cloned().chain(dirs.iter().rev().map(|each| each.join(FILE)));
 
     let mut merged = Table::new();
     for file in files {
@@ -52,6 +53,9 @@ fn load_in(dir: &Path, home: Option<&Path>) -> Result<Table, Error> {
         };
         let table: Table = toml::from_str(&text).map_err(|error| Error::new(&file, error))?;
         table.values().try_for_each(check).map_err(|message| Error::new(&file, message))?;
+        if Some(&file) == user_file.as_ref() && table.contains_key("issue_tracker") {
+            return Err(Error::new(&file, "issue_tracker belongs to a repository, not to the user file"));
+        }
         merge(&mut merged, table);
     }
     Ok(merged)

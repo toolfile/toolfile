@@ -49,7 +49,7 @@ goes up to `/` and the user file is still the lowest level.
 
 ```toml
 # ~/.toolfile
-issue_tracker = "gh://example/default"
+internal_issue_tracker = "gh://example/notes"
 
 [dialogue]
 decisions = true
@@ -65,7 +65,7 @@ decisions = false
 In `~/code/project/docs`, a reader returns:
 
 ```toml
-issue_tracker = "gh://example/default"
+internal_issue_tracker = "gh://example/notes"
 
 [dialogue]
 decisions = false
@@ -82,15 +82,17 @@ comms = "efficient"
 
 ### `issue_tracker`
 
-17. The tracker where tools file issues by default, as a tracker URI.
+17. The tracker where tools file issues by default, as a tracker URI. It belongs to a repository, so a reader MUST
+    refuse it in the user file.
 18. When it is unset, a tool uses the tracker of the repository's `origin` remote, where there is one. A reader does not
     compute that value.
 
-### `private_issue_tracker`
+### `internal_issue_tracker`
 
-19. The tracker where a tool files an issue that the user asked to keep private, as a tracker URI.
-20. It is never implied. When it is unset, a tool asked to file a private issue MUST say so and stop. A tool MUST NOT
-    file a private issue in `issue_tracker`.
+19. The tracker where a tool files an issue that the user asked to keep internal, as a tracker URI. The user file sets
+    the user's own default, and a repository file MAY set one that its team can read.
+20. It is never implied. When it is unset, a tool asked to file an internal issue MUST say so and stop. A tool MUST NOT
+    file an internal issue in `issue_tracker`.
 
 ### Tracker URIs
 

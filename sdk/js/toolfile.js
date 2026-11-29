@@ -33,7 +33,11 @@ function load(dir = process.cwd()) {
       if (error.code === 'ENOENT') continue;
       throw error;
     }
-    merged = merge(merged, parse(text, file));
+    const settings = parse(text, file);
+    if (home !== null && file === files[0] && Object.hasOwn(settings, 'issue_tracker')) {
+      throw new Error(`${file}: issue_tracker belongs to a repository, not to the user file`);
+    }
+    merged = merge(merged, settings);
   }
   return merged;
 }

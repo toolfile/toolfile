@@ -8,11 +8,11 @@
   {
     "name": "the user file applies in a directory below home",
     "files": {
-      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n"
+      "home/.toolfile": "internal_issue_tracker = \"gh://me/tasks\"\n"
     },
     "dir": "home/repo/sub",
     "expected": {
-      "issue_tracker": "gh://me/tasks"
+      "internal_issue_tracker": "gh://me/tasks"
     }
   },
   {
@@ -28,13 +28,13 @@
   {
     "name": "the nearest file wins and tables merge key by key",
     "files": {
-      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
+      "home/.toolfile": "internal_issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
       "home/repo/.toolfile": "[dialogue]\ndecisions = false\n\n[tasks]\nlabel = \"repo\"\n",
       "home/repo/docs/.toolfile": "[dialogue]\ndecisions = true\n"
     },
     "dir": "home/repo/docs",
     "expected": {
-      "issue_tracker": "gh://me/tasks",
+      "internal_issue_tracker": "gh://me/tasks",
       "dialogue": {
         "decisions": true,
         "comms": "efficient"
@@ -47,13 +47,13 @@
   {
     "name": "a file below the starting directory is not read",
     "files": {
-      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
+      "home/.toolfile": "internal_issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
       "home/repo/.toolfile": "[dialogue]\ndecisions = false\n\n[tasks]\nlabel = \"repo\"\n",
       "home/repo/docs/.toolfile": "[dialogue]\ndecisions = true\n"
     },
     "dir": "home/repo",
     "expected": {
-      "issue_tracker": "gh://me/tasks",
+      "internal_issue_tracker": "gh://me/tasks",
       "dialogue": {
         "decisions": false,
         "comms": "efficient"
@@ -149,6 +149,26 @@
         "top": 1
       }
     }
+  },
+  {
+    "name": "a repository file sets issue_tracker and overrides the internal tracker",
+    "files": {
+      "home/.toolfile": "internal_issue_tracker = \"gh://me/tasks\"\n",
+      "home/repo/.toolfile": "issue_tracker = \"gh://team/project\"\ninternal_issue_tracker = \"gh://team/internal\"\n"
+    },
+    "dir": "home/repo/sub",
+    "expected": {
+      "issue_tracker": "gh://team/project",
+      "internal_issue_tracker": "gh://team/internal"
+    }
+  },
+  {
+    "name": "the user file cannot set issue_tracker",
+    "files": {
+      "home/.toolfile": "issue_tracker = \"gh://me/project\"\n"
+    },
+    "dir": "home/repo",
+    "error": true
   },
   {
     "name": "a float is refused",
