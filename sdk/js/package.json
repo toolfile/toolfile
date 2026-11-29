@@ -1,0 +1,28 @@
+{
+  "name": "@toolfile/toolfile",
+  "version": "0.1.0",
+  "description": "Reads the .toolfile settings for a directory, merged so that the nearest file wins.",
+  "license": "Apache-2.0",
+  "main": "./toolfile.js",
+  "bin": {
+    "toolfile": "./cli.js"
+  },
+  "files": [
+    "toolfile.js",
+    "cli.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toolfile/toolfile.git",
+    "directory": "sdk/js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test toolfile.test.js"
+  }
+}

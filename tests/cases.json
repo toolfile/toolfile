@@ -1,0 +1,210 @@
+[
+  {
+    "name": "no file anywhere",
+    "files": {},
+    "dir": "home/project",
+    "expected": {}
+  },
+  {
+    "name": "the user file applies in a directory below home",
+    "files": {
+      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n"
+    },
+    "dir": "home/repo/sub",
+    "expected": {
+      "issue_tracker": "gh://me/tasks"
+    }
+  },
+  {
+    "name": "the starting directory is home",
+    "files": {
+      "home/.toolfile": "n = 1\n"
+    },
+    "dir": "home",
+    "expected": {
+      "n": 1
+    }
+  },
+  {
+    "name": "the nearest file wins and tables merge key by key",
+    "files": {
+      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
+      "home/repo/.toolfile": "[dialogue]\ndecisions = false\n\n[tasks]\nlabel = \"repo\"\n",
+      "home/repo/docs/.toolfile": "[dialogue]\ndecisions = true\n"
+    },
+    "dir": "home/repo/docs",
+    "expected": {
+      "issue_tracker": "gh://me/tasks",
+      "dialogue": {
+        "decisions": true,
+        "comms": "efficient"
+      },
+      "tasks": {
+        "label": "repo"
+      }
+    }
+  },
+  {
+    "name": "a file below the starting directory is not read",
+    "files": {
+      "home/.toolfile": "issue_tracker = \"gh://me/tasks\"\n\n[dialogue]\ndecisions = true\ncomms = \"efficient\"\n",
+      "home/repo/.toolfile": "[dialogue]\ndecisions = false\n\n[tasks]\nlabel = \"repo\"\n",
+      "home/repo/docs/.toolfile": "[dialogue]\ndecisions = true\n"
+    },
+    "dir": "home/repo",
+    "expected": {
+      "issue_tracker": "gh://me/tasks",
+      "dialogue": {
+        "decisions": false,
+        "comms": "efficient"
+      },
+      "tasks": {
+        "label": "repo"
+      }
+    }
+  },
+  {
+    "name": "an array replaces the array below it",
+    "files": {
+      "home/.toolfile": "labels = [\"a\", \"b\"]\n",
+      "home/repo/.toolfile": "labels = [\"c\"]\n"
+    },
+    "dir": "home/repo",
+    "expected": {
+      "labels": [
+        "c"
+      ]
+    }
+  },
+  {
+    "name": "a scalar replaces a table, and a table replaces a scalar",
+    "files": {
+      "home/.toolfile": "y = \"flat\"\n\n[x]\na = 1\n",
+      "home/repo/.toolfile": "x = \"flat\"\n\n[y]\nb = 2\n"
+    },
+    "dir": "home/repo",
+    "expected": {
+      "x": "flat",
+      "y": {
+        "b": 2
+      }
+    }
+  },
+  {
+    "name": "nothing above the home directory is read",
+    "files": {
+      ".toolfile": "above = true\n",
+      "home/.toolfile": "user = true\n"
+    },
+    "dir": "home/repo",
+    "expected": {
+      "user": true
+    }
+  },
+  {
+    "name": "outside home the walk reaches the root and the user file is the lowest level",
+    "files": {
+      ".toolfile": "a = \"root\"\nb = \"root\"\n",
+      "home/.toolfile": "a = \"user\"\nc = \"user\"\n",
+      "srv/repo/.toolfile": "b = \"repo\"\n"
+    },
+    "dir": "srv/repo",
+    "expected": {
+      "a": "root",
+      "b": "repo",
+      "c": "user"
+    }
+  },
+  {
+    "name": "the syntax every reader accepts",
+    "files": {
+      "home/.toolfile": "# A comment\ntitle = \"tab\\there \\\"quoted\\\" \\u00e9\" # a trailing comment\npath = 'C:\\Users\\literal'\ncount = -1_000\nzero = 0\non = true\noff = false\nsite.\"quoted key\".x = 1\nlist = [\n  \"a\", # a comment in an array\n  'b',\n  [1, 2],\n]\nempty = []\n\n[tool.sub]\nkey-with-dash = \"v\"\n\n[tool]\ntop = 1\n"
+    },
+    "dir": "home",
+    "expected": {
+      "title": "tab\there \"quoted\" é",
+      "path": "C:\\Users\\literal",
+      "count": -1000,
+      "zero": 0,
+      "on": true,
+      "off": false,
+      "site": {
+        "quoted key": {
+          "x": 1
+        }
+      },
+      "list": [
+        "a",
+        "b",
+        [
+          1,
+          2
+        ]
+      ],
+      "empty": [],
+      "tool": {
+        "sub": {
+          "key-with-dash": "v"
+        },
+        "top": 1
+      }
+    }
+  },
+  {
+    "name": "a float is refused",
+    "files": {
+      "home/.toolfile": "x = 1.5\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a float inside an array is refused",
+    "files": {
+      "home/.toolfile": "[t]\nlist = [1, 2.5]\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a date-time is refused",
+    "files": {
+      "home/.toolfile": "x = 1979-05-27T07:32:00Z\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a key defined twice is refused",
+    "files": {
+      "home/.toolfile": "x = 1\nx = 2\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a table defined twice is refused",
+    "files": {
+      "home/.toolfile": "[a]\nx = 1\n\n[a]\ny = 2\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a file that is not TOML is refused",
+    "files": {
+      "home/.toolfile": "this is not toml\n"
+    },
+    "dir": "home",
+    "error": true
+  },
+  {
+    "name": "a broken file at a lower level fails the read",
+    "files": {
+      "home/.toolfile": "x = \n",
+      "home/repo/.toolfile": "y = 1\n"
+    },
+    "dir": "home/repo",
+    "error": true
+  }
+]
