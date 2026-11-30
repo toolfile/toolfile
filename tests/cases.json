@@ -163,12 +163,26 @@
     }
   },
   {
-    "name": "the user file cannot set issue_tracker",
+    "name": "issue_tracker in the user file is ignored",
     "files": {
-      "home/.toolfile": "issue_tracker = \"gh://me/project\"\n"
+      "home/.toolfile": "issue_tracker = \"gh://me/project\"\ninternal_issue_tracker = \"gh://me/tasks\"\n"
     },
     "dir": "home/repo",
-    "error": true
+    "expected": {
+      "internal_issue_tracker": "gh://me/tasks"
+    }
+  },
+  {
+    "name": "a reader started in the home directory reads the user file alone",
+    "files": {
+      ".toolfile": "above = true\n",
+      "home/.toolfile": "internal_issue_tracker = \"gh://me/tasks\"\n",
+      "home/repo/.toolfile": "issue_tracker = \"gh://team/project\"\n"
+    },
+    "dir": "home",
+    "expected": {
+      "internal_issue_tracker": "gh://me/tasks"
+    }
   },
   {
     "name": "a float is refused",

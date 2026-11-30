@@ -35,8 +35,8 @@ def load(directory=None):
         except tomllib.TOMLDecodeError as error:
             raise ValueError(f'{file}: {error}') from error
         _check(data, file)
-        if home and file == files[0] and 'issue_tracker' in data:
-            raise ValueError(f'{file}: issue_tracker belongs to a repository, not to the user file')
+        if home and file == files[0]:
+            data.pop('issue_tracker', None)  # SPEC.md rule 17: it belongs to a repository
         merged = _merge(merged, data)
     return merged
 

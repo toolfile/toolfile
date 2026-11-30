@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- A reader ignores `issue_tracker` in `~/.toolfile` instead of failing the read. An unset `issue_tracker` now falls back
+  to `internal_issue_tracker`, and then to the `origin` remote's tracker.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

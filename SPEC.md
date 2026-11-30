@@ -83,9 +83,10 @@ comms = "efficient"
 ### `issue_tracker`
 
 17. The tracker where tools file issues by default, as a tracker URI. It belongs to a repository, so a reader MUST
-    refuse it in the user file.
-18. When it is unset, a tool uses the tracker of the repository's `origin` remote, where there is one. A reader does not
-    compute that value.
+    ignore it in the user file. A tool SHOULD warn when the user file sets it, and suggest `internal_issue_tracker`. The
+    merged result does not hold the ignored key, so a tool that warns parses the user file on its own.
+18. When it is unset, a tool files in `internal_issue_tracker` when that is set, and otherwise in the tracker of the
+    repository's `origin` remote, where there is one. A reader computes neither value.
 
 ### `internal_issue_tracker`
 
