@@ -12,4 +12,4 @@ Toolfile.load('docs').dig('dialogue', 'decisions') # false
 `Toolfile.load` without an argument reads the working directory. It raises `Toolfile::Error` when a file is not a valid
 toolfile, and the message names the file.
 
-Needs Ruby 3.1 or later and the `tomlrb` gem.
+Needs Ruby 3.3 or later and the `tomlrb` gem.
