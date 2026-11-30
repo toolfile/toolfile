@@ -2,3 +2,8 @@ node_modules/
 __pycache__/
 target/
 *.gem
+sdk/php/vendor/
+composer.lock
+dist/
+bin/
+obj/

@@ -1,6 +1,6 @@
 Gem::Specification.new do |spec|
   spec.name = 'toolfile'
-  spec.version = File.read(File.join(__dir__, 'VERSION')).strip
+  spec.version = File.read(File.join(__dir__, '..', '..', 'VERSION')).strip
   spec.summary = 'Reads the .toolfile settings for a directory, merged so that the nearest file wins.'
   spec.authors = ['Mihai Bojin']
   spec.license = 'Apache-2.0'

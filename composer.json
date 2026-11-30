@@ -1,0 +1,28 @@
+{
+    "name": "toolfile/toolfile",
+    "description": "Reads the .toolfile settings for a directory, merged so that the nearest file wins.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/toolfile/toolfile",
+    "require": {
+        "php": ">=8.2",
+        "devium/toml": "^1.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Toolfile\\": "sdk/php/src/"
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/*",
+            "!/composer.json",
+            "!/LICENSE",
+            "!/sdk/php/src",
+            "!/sdk/php/README.md"
+        ]
+    },
+    "config": {
+        "vendor-dir": "sdk/php/vendor"
+    }
+}

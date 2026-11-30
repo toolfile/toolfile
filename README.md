@@ -25,6 +25,8 @@ Each SDK reads the settings for a directory into the language's own dictionary t
 | Rust       | `toolfile` on crates.io     | `toolfile::load(dir)`                     |
 | Go         | `github.com/toolfile/toolfile` | `toolfile.Load(dir)`                    |
 | Ruby       | `toolfile` on RubyGems      | `Toolfile.load(dir)`                      |
+| .NET       | `Toolfile` on NuGet         | `Toolfile.Toolfile.Load(dir)`             |
+| PHP        | `toolfile/toolfile` on Packagist | `Toolfile\Toolfile::load($dir)`     |
 
 `toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works.
 
@@ -41,13 +43,8 @@ It prints the value as JSON and exits 0. It exits 1 when the key is unset, and 2
 [tests/cases.json](tests/cases.json) holds the cases that every SDK runs: the files to write, the directory to read, and
 the settings or the error expected. A change to the format changes this file first, so that the SDKs cannot drift apart.
 
-```sh
-(cd sdk/js && npm test)
-(cd sdk/python && python3 -m unittest)
-(cd sdk/rust && cargo test)
-go test ./...
-(cd sdk/ruby && ruby -Ilib test/toolfile_test.rb)
-```
+`make test` runs every suite. `make release` tags `v` plus the version in `VERSION` and publishes every package; the
+`Makefile` says where each registry's key comes from.
 
 ## License
 

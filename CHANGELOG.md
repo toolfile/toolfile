@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- A .NET package, `Toolfile` on NuGet, with `Toolfile.Toolfile.Load(dir)`.
+- A PHP package, `toolfile/toolfile` on Packagist, with `Toolfile\Toolfile::load($dir)`.
+- A `Makefile` that runs every SDK's tests and publishes a release, with registry keys from the macOS keychain.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
