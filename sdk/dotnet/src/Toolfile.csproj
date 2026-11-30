@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>Toolfile</PackageId>
+    <Version>$([System.IO.File]::ReadAllText($(MSBuildThisFileDirectory)../../../VERSION).Trim())</Version>
+    <Authors>Mihai Bojin</Authors>
+    <Description>Reads the .toolfile settings for a directory, merged so that the nearest file wins.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/toolfile/toolfile</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/toolfile/toolfile</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tomlyn" Version="2.11.1" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

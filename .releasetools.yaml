@@ -9,7 +9,7 @@ projects:
       - sdk/js-unscoped/package.json
       - sdk/python/pyproject.toml
       - sdk/rust/Cargo.toml
-      - sdk/ruby/VERSION
+      - VERSION
     changelog: CHANGELOG.md
 release:
   branch: main
