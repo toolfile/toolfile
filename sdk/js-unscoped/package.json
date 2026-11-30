@@ -1,6 +1,6 @@
 {
   "name": "toolfile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads the .toolfile settings for a directory: the unscoped name of @toolfile/toolfile.",
   "license": "Apache-2.0",
   "main": "./index.js",
@@ -12,7 +12,7 @@
     "cli.js"
   ],
   "dependencies": {
-    "@toolfile/toolfile": "0.1.0"
+    "@toolfile/toolfile": "0.2.0"
   },
   "repository": {
     "type": "git",

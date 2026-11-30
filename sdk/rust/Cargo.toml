@@ -1,6 +1,6 @@
 [package]
 name = "toolfile"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Reads the .toolfile settings for a directory, merged so that the nearest file wins."
 license = "Apache-2.0"
