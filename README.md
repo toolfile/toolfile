@@ -23,9 +23,10 @@ Each SDK reads the settings for a directory into the language's own dictionary t
 | JavaScript | `@toolfile/toolfile` on npm | `require('@toolfile/toolfile').load(dir)` |
 | Python     | `toolfile` on PyPI          | `toolfile.load(dir)`                      |
 | Rust       | `toolfile` on crates.io     | `toolfile::load(dir)`                     |
+| Go         | `github.com/toolfile/toolfile` | `toolfile.Load(dir)`                    |
+| Ruby       | `toolfile` on RubyGems      | `Toolfile.load(dir)`                      |
 
-`toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works. None of them is published
-yet.
+`toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works.
 
 The npm package also installs a `toolfile` command, for scripts and for languages without an SDK:
 
@@ -44,6 +45,8 @@ the settings or the error expected. A change to the format changes this file fir
 (cd sdk/js && npm test)
 (cd sdk/python && python3 -m unittest)
 (cd sdk/rust && cargo test)
+go test ./...
+(cd sdk/ruby && ruby -Ilib test/toolfile_test.rb)
 ```
 
 ## License

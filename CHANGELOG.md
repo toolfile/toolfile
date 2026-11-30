@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- A Go module, `github.com/toolfile/toolfile`, with `toolfile.Load(dir)`.
+- A Ruby gem, `toolfile`, with `Toolfile.load(dir)`.
+
 ## [0.2.0] - 2026-11-30
 
 ### Changed
