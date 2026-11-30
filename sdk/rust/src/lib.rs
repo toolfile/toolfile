@@ -51,10 +51,10 @@ fn load_in(dir: &Path, home: Option<&Path>) -> Result<Table, Error> {
             Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
             Err(error) => return Err(Error::new(&file, error)),
         };
-        let table: Table = toml::from_str(&text).map_err(|error| Error::new(&file, error))?;
+        let mut table: Table = toml::from_str(&text).map_err(|error| Error::new(&file, error))?;
         table.values().try_for_each(check).map_err(|message| Error::new(&file, message))?;
-        if Some(&file) == user_file.as_ref() && table.contains_key("issue_tracker") {
-            return Err(Error::new(&file, "issue_tracker belongs to a repository, not to the user file"));
+        if Some(&file) == user_file.as_ref() {
+            table.remove("issue_tracker"); // SPEC.md rule 17: it belongs to a repository
         }
         merge(&mut merged, table);
     }

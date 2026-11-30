@@ -34,9 +34,8 @@ function load(dir = process.cwd()) {
       throw error;
     }
     const settings = parse(text, file);
-    if (home !== null && file === files[0] && Object.hasOwn(settings, 'issue_tracker')) {
-      throw new Error(`${file}: issue_tracker belongs to a repository, not to the user file`);
-    }
+    // SPEC.md rule 17: issue_tracker belongs to a repository, not to the user file.
+    if (home !== null && file === files[0]) delete settings.issue_tracker;
     merged = merge(merged, settings);
   }
   return merged;
