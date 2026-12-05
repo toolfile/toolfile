@@ -7,3 +7,7 @@ composer.lock
 dist/
 bin/
 obj/
+_build/
+deps/
+mix.lock
+dist-newstyle/

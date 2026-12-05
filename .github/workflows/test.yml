@@ -73,3 +73,24 @@ jobs:
         with:
           php-version: "8.2"
       - run: composer install --no-interaction && php sdk/php/test.php
+
+  elixir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.18"
+          otp-version: "27"
+      - run: mix deps.get && mix test
+        working-directory: sdk/elixir
+
+  haskell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.12"
+      - run: cabal update && cabal test
+        working-directory: sdk/haskell
