@@ -27,6 +27,8 @@ Each SDK reads the settings for a directory into the language's own dictionary t
 | Ruby       | `toolfile` on RubyGems      | `Toolfile.load(dir)`                      |
 | .NET       | `Toolfile` on NuGet         | `Toolfile.Toolfile.Load(dir)`             |
 | PHP        | `toolfile/toolfile` on Packagist | `Toolfile\Toolfile::load($dir)`     |
+| Elixir     | `toolfile` on Hex           | `Toolfile.load(dir)`                      |
+| Haskell    | `toolfile` on Hackage       | `Toolfile.load dir`                       |
 
 `toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works.
 

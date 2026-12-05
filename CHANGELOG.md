@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] - 2026-12-05
+
+### Added
+
+- An Elixir package, `toolfile` on Hex, with `Toolfile.load(dir)`.
+- A Haskell package, `toolfile` on Hackage, with `Toolfile.load dir`.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
