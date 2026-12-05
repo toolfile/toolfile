@@ -1,0 +1,9 @@
+{
+  "name": "@toolfile/toolfile",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "exports": "./mod.js",
+  "publish": {
+    "include": ["mod.js", "README.md", "LICENSE"]
+  }
+}

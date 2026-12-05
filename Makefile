@@ -12,7 +12,7 @@ DIST := $(CURDIR)/dist
 KEY = security find-generic-password -a "$$USER" -w -s
 SECRET = dotsecenv --no-pinentry secret get
 
-.PHONY: test release tag publish-pypi publish-crates publish-npm publish-gem publish-nuget publish-hex publish-hackage
+.PHONY: test release tag publish-pypi publish-crates publish-npm publish-gem publish-nuget publish-hex publish-hackage publish-jsr
 
 test:
 	cd sdk/js && npm test
@@ -25,7 +25,7 @@ test:
 	cd sdk/elixir && mix deps.get && mix test
 	cd sdk/haskell && cabal test
 
-release: tag publish-pypi publish-crates publish-npm publish-gem publish-nuget publish-hex publish-hackage
+release: tag publish-pypi publish-crates publish-npm publish-gem publish-nuget publish-hex publish-hackage publish-jsr
 
 # Signs and pushes v$(VERSION) on HEAD, which must be a clean checkout of main.
 tag:
@@ -62,7 +62,7 @@ publish-nuget:
 	@token=$$($(KEY) nuget.org) || { echo "store the nuget.org key in the keychain" >&2; exit 1; }; \
 	dotnet nuget push "$(DIST)/nuget/Toolfile.$(VERSION).nupkg" --api-key "$$token" --source https://api.nuget.org/v3/index.json
 
-# mix.exs and toolfile.cabal declare version 0.0.0; these targets publish a copy that declares $(VERSION).
+# mix.exs, toolfile.cabal and sdk/jsr/deno.json declare version 0.0.0; these targets publish a copy that declares $(VERSION).
 publish-hex:
 	mkdir -p "$(DIST)"
 	rsync -a --delete --exclude _build --exclude deps sdk/elixir/ "$(DIST)/elixir/"
@@ -77,3 +77,10 @@ publish-hackage:
 	cd "$(DIST)/haskell" && cabal sdist -o .
 	@token=$$($(SECRET) HACKAGE_AUTH_TOKEN) || exit 1; \
 	cd "$(DIST)/haskell" && cabal upload --publish --token="$$token" toolfile-$(VERSION).tar.gz
+
+# deno publish asks for approval in the browser.
+publish-jsr:
+	mkdir -p "$(DIST)"
+	rsync -a --delete sdk/jsr/ "$(DIST)/jsr/"
+	sed -i '' 's/"version": "0.0.0"/"version": "$(VERSION)"/' "$(DIST)/jsr/deno.json"
+	cd "$(DIST)/jsr" && deno publish
