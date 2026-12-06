@@ -30,7 +30,8 @@ Each SDK reads the settings for a directory into the language's own dictionary t
 | Elixir     | `toolfile` on Hex           | `Toolfile.load(dir)`                      |
 | Haskell    | `toolfile` on Hackage       | `Toolfile.load dir`                       |
 
-`toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works.
+`toolfile` on npm is the same reader under an unscoped name, so that `npx toolfile` works. `@toolfile/toolfile` on JSR
+re-exports the npm package for Deno.
 
 The npm package also installs a `toolfile` command, for scripts and for languages without an SDK:
 

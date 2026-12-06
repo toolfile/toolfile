@@ -1,0 +1,12 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:@toolfile/toolfile@0": "0.2.0"
+  },
+  "npm": {
+    "@toolfile/toolfile@0.2.0": {
+      "integrity": "sha512-QRJtmgJiiQsqH9RJcyYwDGnTCsWwnpKZcCI3rbvtKzbjf89XC/RPgnzFXOLZJRoZHq8T1JpJqeBozRv6gNcvwA==",
+      "bin": true
+    }
+  }
+}
